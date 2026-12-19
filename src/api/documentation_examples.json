@@ -1,0 +1,998 @@
+{
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/",
+      "summary": "Get application overview",
+      "description": "Returns application identity, API version, documentation links and runtime information.",
+      "tag": "System",
+      "errors": [
+        400,
+        413,
+        500
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "summary": "Check application liveness",
+      "description": "Checks whether the application is alive. A successful liveness response does not imply that all models are available.",
+      "tag": "System",
+      "errors": [
+        400,
+        413,
+        500
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "summary": "Check model readiness",
+      "description": "Returns HTTP 200 when all three models are available and HTTP 503 otherwise. Runtime readiness does not establish scientific or production readiness.",
+      "tag": "System",
+      "errors": [
+        400,
+        413,
+        500,
+        503
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models",
+      "summary": "List available model components",
+      "description": "Returns the public model inventory and runtime availability of each model.",
+      "tag": "Models",
+      "errors": [
+        400,
+        413,
+        500
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/{model_name}",
+      "summary": "Get model metadata",
+      "description": "Returns public metadata, evaluation metrics, supported capabilities and model limitations. Supported names are forecasting, resolution and anomaly.",
+      "tag": "Models",
+      "errors": [
+        400,
+        404,
+        413,
+        422,
+        500
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/forecast/predict",
+      "summary": "Predict next-day complaint demand",
+      "description": "Produces a one-day-ahead citywide demand estimate using at least 28 consecutive historical daily counts. History must be ordered and end immediately before the requested forecast date.",
+      "tag": "Demand Forecasting",
+      "errors": [
+        400,
+        413,
+        422,
+        500,
+        503
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/resolution/predict",
+      "summary": "Predict complaint closure duration",
+      "description": "Estimates administrative closure duration in hours and days. The default estimator is complaint_median. XGBoost and other baseline estimators are available. Predictions are not guaranteed resolution deadlines.",
+      "tag": "Resolution Prediction",
+      "errors": [
+        400,
+        413,
+        422,
+        500,
+        503
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/resolution/predict/batch",
+      "summary": "Predict closure duration for multiple complaints",
+      "description": "Processes between 1 and 100 complaint records using a shared estimator. Predictions preserve input order. Invalid batches are rejected.",
+      "tag": "Resolution Prediction",
+      "errors": [
+        400,
+        413,
+        422,
+        500,
+        503
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/anomaly/predict",
+      "summary": "Evaluate daily complaint demand anomaly",
+      "description": "Evaluates a daily complaint count using exactly 28 preceding consecutive daily observations. Anomaly labels and severity are provisional research outputs, not verified operational incidents.",
+      "tag": "Anomaly Detection",
+      "errors": [
+        400,
+        413,
+        422,
+        500,
+        503
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/anomaly/predict/batch",
+      "summary": "Evaluate multiple daily demand observations",
+      "description": "Evaluates between 1 and 100 daily observations. Each observation requires its own 28-day history. Predictions preserve input order.",
+      "tag": "Anomaly Detection",
+      "errors": [
+        400,
+        413,
+        422,
+        500,
+        503
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "System",
+      "description": "Application health and runtime readiness."
+    },
+    {
+      "name": "Models",
+      "description": "Public model metadata and limitations."
+    },
+    {
+      "name": "Demand Forecasting",
+      "description": "Experimental one-day-ahead demand forecasts."
+    },
+    {
+      "name": "Resolution Prediction",
+      "description": "Experimental administrative closure estimates."
+    },
+    {
+      "name": "Anomaly Detection",
+      "description": "Provisional daily demand anomaly evaluation."
+    }
+  ],
+  "request_examples": {
+    "/api/v1/forecast/predict": {
+      "forecast_date": "2026-01-01",
+      "historical_daily_counts": [
+        {
+          "request_date": "2025-12-04",
+          "total_requests": 9000
+        },
+        {
+          "request_date": "2025-12-05",
+          "total_requests": 9025
+        },
+        {
+          "request_date": "2025-12-06",
+          "total_requests": 9050
+        },
+        {
+          "request_date": "2025-12-07",
+          "total_requests": 9075
+        },
+        {
+          "request_date": "2025-12-08",
+          "total_requests": 9100
+        },
+        {
+          "request_date": "2025-12-09",
+          "total_requests": 9125
+        },
+        {
+          "request_date": "2025-12-10",
+          "total_requests": 9150
+        },
+        {
+          "request_date": "2025-12-11",
+          "total_requests": 9175
+        },
+        {
+          "request_date": "2025-12-12",
+          "total_requests": 9200
+        },
+        {
+          "request_date": "2025-12-13",
+          "total_requests": 9225
+        },
+        {
+          "request_date": "2025-12-14",
+          "total_requests": 9250
+        },
+        {
+          "request_date": "2025-12-15",
+          "total_requests": 9275
+        },
+        {
+          "request_date": "2025-12-16",
+          "total_requests": 9300
+        },
+        {
+          "request_date": "2025-12-17",
+          "total_requests": 9325
+        },
+        {
+          "request_date": "2025-12-18",
+          "total_requests": 9350
+        },
+        {
+          "request_date": "2025-12-19",
+          "total_requests": 9375
+        },
+        {
+          "request_date": "2025-12-20",
+          "total_requests": 9400
+        },
+        {
+          "request_date": "2025-12-21",
+          "total_requests": 9425
+        },
+        {
+          "request_date": "2025-12-22",
+          "total_requests": 9450
+        },
+        {
+          "request_date": "2025-12-23",
+          "total_requests": 9475
+        },
+        {
+          "request_date": "2025-12-24",
+          "total_requests": 9500
+        },
+        {
+          "request_date": "2025-12-25",
+          "total_requests": 9525
+        },
+        {
+          "request_date": "2025-12-26",
+          "total_requests": 9550
+        },
+        {
+          "request_date": "2025-12-27",
+          "total_requests": 9575
+        },
+        {
+          "request_date": "2025-12-28",
+          "total_requests": 9600
+        },
+        {
+          "request_date": "2025-12-29",
+          "total_requests": 9625
+        },
+        {
+          "request_date": "2025-12-30",
+          "total_requests": 9650
+        },
+        {
+          "request_date": "2025-12-31",
+          "total_requests": 9675
+        }
+      ]
+    },
+    "/api/v1/resolution/predict": {
+      "created_date": "2026-01-01T22:00:00",
+      "agency": "NYPD",
+      "complaint_type": "NOISE - RESIDENTIAL",
+      "descriptor": "BANGING/POUNDING",
+      "location_type": "RESIDENTIAL BUILDING/HOUSE",
+      "incident_zip": "10452",
+      "borough": "BRONX",
+      "city": "BRONX",
+      "open_data_channel_type": "ONLINE",
+      "latitude": 40.83453,
+      "longitude": -73.920826,
+      "estimator": "complaint_median"
+    },
+    "/api/v1/resolution/predict/batch": {
+      "records": [
+        {
+          "created_date": "2026-01-01T22:00:00",
+          "agency": "NYPD",
+          "complaint_type": "NOISE - RESIDENTIAL",
+          "descriptor": "BANGING/POUNDING",
+          "location_type": "RESIDENTIAL BUILDING/HOUSE",
+          "incident_zip": "10452",
+          "borough": "BRONX",
+          "city": "BRONX",
+          "open_data_channel_type": "ONLINE",
+          "latitude": 40.83453,
+          "longitude": -73.920826
+        },
+        {
+          "created_date": "2026-01-01T23:00:00",
+          "agency": "NYPD",
+          "complaint_type": "NOISE - RESIDENTIAL",
+          "descriptor": "BANGING/POUNDING",
+          "location_type": "RESIDENTIAL BUILDING/HOUSE",
+          "incident_zip": "10452",
+          "borough": "BRONX",
+          "city": "BRONX",
+          "open_data_channel_type": "ONLINE",
+          "latitude": 40.83453,
+          "longitude": -73.920826
+        }
+      ],
+      "estimator": "complaint_median"
+    },
+    "/api/v1/anomaly/predict": {
+      "request_date": "2026-01-01",
+      "total_requests": 12000,
+      "history": [
+        {
+          "request_date": "2025-12-04",
+          "total_requests": 9000
+        },
+        {
+          "request_date": "2025-12-05",
+          "total_requests": 9025
+        },
+        {
+          "request_date": "2025-12-06",
+          "total_requests": 9050
+        },
+        {
+          "request_date": "2025-12-07",
+          "total_requests": 9075
+        },
+        {
+          "request_date": "2025-12-08",
+          "total_requests": 9100
+        },
+        {
+          "request_date": "2025-12-09",
+          "total_requests": 9125
+        },
+        {
+          "request_date": "2025-12-10",
+          "total_requests": 9150
+        },
+        {
+          "request_date": "2025-12-11",
+          "total_requests": 9175
+        },
+        {
+          "request_date": "2025-12-12",
+          "total_requests": 9200
+        },
+        {
+          "request_date": "2025-12-13",
+          "total_requests": 9225
+        },
+        {
+          "request_date": "2025-12-14",
+          "total_requests": 9250
+        },
+        {
+          "request_date": "2025-12-15",
+          "total_requests": 9275
+        },
+        {
+          "request_date": "2025-12-16",
+          "total_requests": 9300
+        },
+        {
+          "request_date": "2025-12-17",
+          "total_requests": 9325
+        },
+        {
+          "request_date": "2025-12-18",
+          "total_requests": 9350
+        },
+        {
+          "request_date": "2025-12-19",
+          "total_requests": 9375
+        },
+        {
+          "request_date": "2025-12-20",
+          "total_requests": 9400
+        },
+        {
+          "request_date": "2025-12-21",
+          "total_requests": 9425
+        },
+        {
+          "request_date": "2025-12-22",
+          "total_requests": 9450
+        },
+        {
+          "request_date": "2025-12-23",
+          "total_requests": 9475
+        },
+        {
+          "request_date": "2025-12-24",
+          "total_requests": 9500
+        },
+        {
+          "request_date": "2025-12-25",
+          "total_requests": 9525
+        },
+        {
+          "request_date": "2025-12-26",
+          "total_requests": 9550
+        },
+        {
+          "request_date": "2025-12-27",
+          "total_requests": 9575
+        },
+        {
+          "request_date": "2025-12-28",
+          "total_requests": 9600
+        },
+        {
+          "request_date": "2025-12-29",
+          "total_requests": 9625
+        },
+        {
+          "request_date": "2025-12-30",
+          "total_requests": 9650
+        },
+        {
+          "request_date": "2025-12-31",
+          "total_requests": 9675
+        }
+      ]
+    },
+    "/api/v1/anomaly/predict/batch": {
+      "records": [
+        {
+          "request_date": "2026-01-01",
+          "total_requests": 12000,
+          "history": [
+            {
+              "request_date": "2025-12-04",
+              "total_requests": 9000
+            },
+            {
+              "request_date": "2025-12-05",
+              "total_requests": 9025
+            },
+            {
+              "request_date": "2025-12-06",
+              "total_requests": 9050
+            },
+            {
+              "request_date": "2025-12-07",
+              "total_requests": 9075
+            },
+            {
+              "request_date": "2025-12-08",
+              "total_requests": 9100
+            },
+            {
+              "request_date": "2025-12-09",
+              "total_requests": 9125
+            },
+            {
+              "request_date": "2025-12-10",
+              "total_requests": 9150
+            },
+            {
+              "request_date": "2025-12-11",
+              "total_requests": 9175
+            },
+            {
+              "request_date": "2025-12-12",
+              "total_requests": 9200
+            },
+            {
+              "request_date": "2025-12-13",
+              "total_requests": 9225
+            },
+            {
+              "request_date": "2025-12-14",
+              "total_requests": 9250
+            },
+            {
+              "request_date": "2025-12-15",
+              "total_requests": 9275
+            },
+            {
+              "request_date": "2025-12-16",
+              "total_requests": 9300
+            },
+            {
+              "request_date": "2025-12-17",
+              "total_requests": 9325
+            },
+            {
+              "request_date": "2025-12-18",
+              "total_requests": 9350
+            },
+            {
+              "request_date": "2025-12-19",
+              "total_requests": 9375
+            },
+            {
+              "request_date": "2025-12-20",
+              "total_requests": 9400
+            },
+            {
+              "request_date": "2025-12-21",
+              "total_requests": 9425
+            },
+            {
+              "request_date": "2025-12-22",
+              "total_requests": 9450
+            },
+            {
+              "request_date": "2025-12-23",
+              "total_requests": 9475
+            },
+            {
+              "request_date": "2025-12-24",
+              "total_requests": 9500
+            },
+            {
+              "request_date": "2025-12-25",
+              "total_requests": 9525
+            },
+            {
+              "request_date": "2025-12-26",
+              "total_requests": 9550
+            },
+            {
+              "request_date": "2025-12-27",
+              "total_requests": 9575
+            },
+            {
+              "request_date": "2025-12-28",
+              "total_requests": 9600
+            },
+            {
+              "request_date": "2025-12-29",
+              "total_requests": 9625
+            },
+            {
+              "request_date": "2025-12-30",
+              "total_requests": 9650
+            },
+            {
+              "request_date": "2025-12-31",
+              "total_requests": 9675
+            }
+          ]
+        },
+        {
+          "request_date": "2026-01-01",
+          "total_requests": 9500,
+          "history": [
+            {
+              "request_date": "2025-12-04",
+              "total_requests": 9000
+            },
+            {
+              "request_date": "2025-12-05",
+              "total_requests": 9025
+            },
+            {
+              "request_date": "2025-12-06",
+              "total_requests": 9050
+            },
+            {
+              "request_date": "2025-12-07",
+              "total_requests": 9075
+            },
+            {
+              "request_date": "2025-12-08",
+              "total_requests": 9100
+            },
+            {
+              "request_date": "2025-12-09",
+              "total_requests": 9125
+            },
+            {
+              "request_date": "2025-12-10",
+              "total_requests": 9150
+            },
+            {
+              "request_date": "2025-12-11",
+              "total_requests": 9175
+            },
+            {
+              "request_date": "2025-12-12",
+              "total_requests": 9200
+            },
+            {
+              "request_date": "2025-12-13",
+              "total_requests": 9225
+            },
+            {
+              "request_date": "2025-12-14",
+              "total_requests": 9250
+            },
+            {
+              "request_date": "2025-12-15",
+              "total_requests": 9275
+            },
+            {
+              "request_date": "2025-12-16",
+              "total_requests": 9300
+            },
+            {
+              "request_date": "2025-12-17",
+              "total_requests": 9325
+            },
+            {
+              "request_date": "2025-12-18",
+              "total_requests": 9350
+            },
+            {
+              "request_date": "2025-12-19",
+              "total_requests": 9375
+            },
+            {
+              "request_date": "2025-12-20",
+              "total_requests": 9400
+            },
+            {
+              "request_date": "2025-12-21",
+              "total_requests": 9425
+            },
+            {
+              "request_date": "2025-12-22",
+              "total_requests": 9450
+            },
+            {
+              "request_date": "2025-12-23",
+              "total_requests": 9475
+            },
+            {
+              "request_date": "2025-12-24",
+              "total_requests": 9500
+            },
+            {
+              "request_date": "2025-12-25",
+              "total_requests": 9525
+            },
+            {
+              "request_date": "2025-12-26",
+              "total_requests": 9550
+            },
+            {
+              "request_date": "2025-12-27",
+              "total_requests": 9575
+            },
+            {
+              "request_date": "2025-12-28",
+              "total_requests": 9600
+            },
+            {
+              "request_date": "2025-12-29",
+              "total_requests": 9625
+            },
+            {
+              "request_date": "2025-12-30",
+              "total_requests": 9650
+            },
+            {
+              "request_date": "2025-12-31",
+              "total_requests": 9675
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "success_examples": {
+    "/": {
+      "project_name": "NYC 311 Intelligence Platform",
+      "api_title": "NYC 311 Intelligence API",
+      "api_version": "1.0.0",
+      "api_prefix": "/api/v1",
+      "status": "running",
+      "environment": "development",
+      "production_ready": false,
+      "models_initialized": true,
+      "public_deployment_enabled": false,
+      "documentation_url": "/docs",
+      "redoc_url": "/redoc",
+      "openapi_url": "/openapi.json",
+      "message": "API available. All planned application endpoints registered. Model availability depends on runtime state."
+    },
+    "/health": {
+      "status": "alive",
+      "alive": true,
+      "api_version": "1.0.0",
+      "lifecycle_status": "running",
+      "production_ready": false
+    },
+    "/ready": {
+      "status": "ready",
+      "ready": true,
+      "registry_status": "ready",
+      "initialized": true,
+      "available_models": 3,
+      "total_models": 3,
+      "models": [
+        {
+          "name": "forecasting",
+          "status": "available",
+          "available": true,
+          "load_seconds": 0.03573945793323219,
+          "load_attempts": 1,
+          "error_code": null,
+          "production_ready": false
+        },
+        {
+          "name": "resolution",
+          "status": "available",
+          "available": true,
+          "load_seconds": 0.08046791702508926,
+          "load_attempts": 1,
+          "error_code": null,
+          "production_ready": false
+        },
+        {
+          "name": "anomaly",
+          "status": "available",
+          "available": true,
+          "load_seconds": 0.04408545792102814,
+          "load_attempts": 1,
+          "error_code": null,
+          "production_ready": false
+        }
+      ],
+      "production_ready": false
+    },
+    "/api/v1/models": {
+      "total_models": 3,
+      "available_models": 3,
+      "models": [
+        {
+          "name": "forecasting",
+          "display_name": "Daily Demand Forecasting",
+          "artifact_version": "1.0.0",
+          "model_type": "XGBoost regression",
+          "available": true,
+          "status": "available",
+          "endpoints": [
+            "/api/v1/forecast/predict"
+          ],
+          "production_ready": false
+        },
+        {
+          "name": "resolution",
+          "display_name": "Resolution Duration Prediction",
+          "artifact_version": "1.0.0",
+          "model_type": "Median baselines and XGBoost regression",
+          "available": true,
+          "status": "available",
+          "endpoints": [
+            "/api/v1/resolution/predict",
+            "/api/v1/resolution/predict/batch"
+          ],
+          "production_ready": false
+        },
+        {
+          "name": "anomaly",
+          "display_name": "Daily Demand Anomaly Detection",
+          "artifact_version": "1.0.0",
+          "model_type": "Isolation Forest",
+          "available": true,
+          "status": "available",
+          "endpoints": [
+            "/api/v1/anomaly/predict",
+            "/api/v1/anomaly/predict/batch"
+          ],
+          "production_ready": false
+        }
+      ],
+      "production_ready": false
+    },
+    "/api/v1/models/{model_name}": {
+      "name": "forecasting",
+      "display_name": "Daily Demand Forecasting",
+      "artifact_version": "1.0.0",
+      "model_type": "XGBoost regression",
+      "available": true,
+      "status": "available",
+      "endpoints": [
+        "/api/v1/forecast/predict"
+      ],
+      "production_ready": false,
+      "purpose": "Forecast the next day's citywide NYC 311 service request count.",
+      "training_data_period": "2025 NYC 311 historical data",
+      "required_inputs": [
+        "forecast_date",
+        "historical_daily_counts"
+      ],
+      "supported_capabilities": [
+        "One-day-ahead demand forecasting"
+      ],
+      "configuration": {
+        "forecast_horizon_days": 1,
+        "minimum_history_days": 28,
+        "feature_count": 35
+      },
+      "evaluation_metrics": {
+        "test_mae_requests": 1173.06,
+        "test_rmse_requests": 1567.08,
+        "test_mape_percent": 11.7
+      },
+      "limitations": [
+        "One-day-ahead forecasting only.",
+        "Historical evaluation uses observed prior-day counts.",
+        "Not validated for recursive multi-day forecasting."
+      ],
+      "warning": "Experimental demand forecast. Not a guaranteed future request count.",
+      "runtime": {
+        "name": "forecasting",
+        "status": "available",
+        "available": true,
+        "load_seconds": 0.03573945793323219,
+        "load_attempts": 1,
+        "error_code": null,
+        "production_ready": false
+      }
+    },
+    "/api/v1/forecast/predict": {
+      "artifact_version": "1.0.0",
+      "production_ready": false,
+      "warning": "Experimental one-day-ahead demand forecast. Not a guaranteed future request count.",
+      "forecast_date": "2026-01-01",
+      "predicted_daily_requests": 9231.5947265625,
+      "forecast_horizon": 1
+    },
+    "/api/v1/resolution/predict": {
+      "artifact_version": "1.0.0",
+      "production_ready": false,
+      "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+      "predicted_resolution_hours": 1.1877777777777778,
+      "predicted_resolution_days": 0.049490740740740745,
+      "estimator": "complaint_median",
+      "fallback_used": false
+    },
+    "/api/v1/resolution/predict/batch": {
+      "predictions": [
+        {
+          "artifact_version": "1.0.0",
+          "production_ready": false,
+          "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+          "predicted_resolution_hours": 1.1877777777777778,
+          "predicted_resolution_days": 0.049490740740740745,
+          "estimator": "complaint_median",
+          "fallback_used": false
+        },
+        {
+          "artifact_version": "1.0.0",
+          "production_ready": false,
+          "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+          "predicted_resolution_hours": 1.1877777777777778,
+          "predicted_resolution_days": 0.049490740740740745,
+          "estimator": "complaint_median",
+          "fallback_used": false
+        }
+      ]
+    },
+    "/api/v1/anomaly/predict": {
+      "artifact_version": "1.0.0",
+      "production_ready": false,
+      "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+      "request_date": "2026-01-01",
+      "total_requests": 12000,
+      "history_days": 28,
+      "rolling_mean_7": 9600.0,
+      "rolling_mean_14": 9512.5,
+      "rolling_mean_28": 9337.5,
+      "rolling_std_28": 205.6493779875511,
+      "deviation_28": 2662.5,
+      "direction": "above_reference",
+      "benchmark_score": 23.785049325754432,
+      "anomaly_score": 0.6557166310088227,
+      "threshold": 0.5355093104846681,
+      "threshold_margin": 0.12020732052415461,
+      "is_anomaly": true,
+      "severity": "high",
+      "severity_rank": 3,
+      "benchmark_detector": "rolling_deviation_14",
+      "benchmark_threshold": 2.0,
+      "benchmark_is_anomaly": true,
+      "detector": "isolation_forest",
+      "severity_provisional": true
+    },
+    "/api/v1/anomaly/predict/batch": {
+      "predictions": [
+        {
+          "artifact_version": "1.0.0",
+          "production_ready": false,
+          "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+          "request_date": "2026-01-01",
+          "total_requests": 12000,
+          "history_days": 28,
+          "rolling_mean_7": 9600.0,
+          "rolling_mean_14": 9512.5,
+          "rolling_mean_28": 9337.5,
+          "rolling_std_28": 205.6493779875511,
+          "deviation_28": 2662.5,
+          "direction": "above_reference",
+          "benchmark_score": 23.785049325754432,
+          "anomaly_score": 0.6557166310088227,
+          "threshold": 0.5355093104846681,
+          "threshold_margin": 0.12020732052415461,
+          "is_anomaly": true,
+          "severity": "high",
+          "severity_rank": 3,
+          "benchmark_detector": "rolling_deviation_14",
+          "benchmark_threshold": 2.0,
+          "benchmark_is_anomaly": true,
+          "detector": "isolation_forest",
+          "severity_provisional": true
+        },
+        {
+          "artifact_version": "1.0.0",
+          "production_ready": false,
+          "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+          "request_date": "2026-01-01",
+          "total_requests": 9500,
+          "history_days": 28,
+          "rolling_mean_7": 9600.0,
+          "rolling_mean_14": 9512.5,
+          "rolling_mean_28": 9337.5,
+          "rolling_std_28": 205.6493779875511,
+          "deviation_28": 162.5,
+          "direction": "above_reference",
+          "benchmark_score": 0.11952286093343936,
+          "anomaly_score": 0.49350029520936556,
+          "threshold": 0.5355093104846681,
+          "threshold_margin": -0.04200901527530254,
+          "is_anomaly": false,
+          "severity": "normal",
+          "severity_rank": 0,
+          "benchmark_detector": "rolling_deviation_14",
+          "benchmark_threshold": 2.0,
+          "benchmark_is_anomaly": false,
+          "detector": "isolation_forest",
+          "severity_provisional": true
+        }
+      ]
+    }
+  },
+  "error_examples": {
+    "404": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "The requested resource was not found.",
+        "details": []
+      },
+      "request_id": "0123456789abcdef0123456789abcdef"
+    },
+    "405": {
+      "error": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "The HTTP method is not supported.",
+        "details": []
+      },
+      "request_id": "0123456789abcdef0123456789abcdef"
+    },
+    "422": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed.",
+        "details": [
+          {
+            "field": "body.forecast_date",
+            "message": "Required field is missing."
+          },
+          {
+            "field": "body.historical_daily_counts",
+            "message": "Required field is missing."
+          }
+        ]
+      },
+      "request_id": "0123456789abcdef0123456789abcdef"
+    },
+    "413": {
+      "error": {
+        "code": "PAYLOAD_TOO_LARGE",
+        "message": "Request body exceeds the permitted size.",
+        "details": []
+      },
+      "request_id": "0123456789abcdef0123456789abcdef"
+    }
+  }
+}

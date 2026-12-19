@@ -1,0 +1,67 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter generated files
+.ipynb_checkpoints/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+secrets.toml
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local editor configuration
+.idea/
+.vscode/
+.DS_Store
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.log
+duckdb_temp/
+
+# Local datasets
+/data/
+
+# Model artifacts pending distribution review
+/models/
+
+# Private development reports
+/reports/
+
+# Dashboard pending publication review
+/dashboard/
+
+# Private project completion material
+/notebooks/08_final_project_completion.ipynb
+/docs/career/
+
+# Serialized and generated data artifacts
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.joblib
+*.pkl
+*.pickle
+
+# Approved static historical dashboard
+!/dashboard/
+/dashboard/*
+!/dashboard/FINAL NYC311.pdf

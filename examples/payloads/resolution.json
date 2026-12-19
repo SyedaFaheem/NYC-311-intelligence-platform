@@ -1,0 +1,14 @@
+{
+  "created_date": "2026-01-01T22:00:00",
+  "agency": "NYPD",
+  "complaint_type": "NOISE - RESIDENTIAL",
+  "descriptor": "BANGING/POUNDING",
+  "location_type": "RESIDENTIAL BUILDING/HOUSE",
+  "incident_zip": "10452",
+  "borough": "BRONX",
+  "city": "BRONX",
+  "open_data_channel_type": "ONLINE",
+  "latitude": 40.83453,
+  "longitude": -73.920826,
+  "estimator": "complaint_median"
+}

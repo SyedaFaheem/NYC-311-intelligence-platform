@@ -1,0 +1,117 @@
+{
+  "forecast_date": "2026-01-01",
+  "historical_daily_counts": [
+    {
+      "request_date": "2025-12-04",
+      "total_requests": 9000
+    },
+    {
+      "request_date": "2025-12-05",
+      "total_requests": 9025
+    },
+    {
+      "request_date": "2025-12-06",
+      "total_requests": 9050
+    },
+    {
+      "request_date": "2025-12-07",
+      "total_requests": 9075
+    },
+    {
+      "request_date": "2025-12-08",
+      "total_requests": 9100
+    },
+    {
+      "request_date": "2025-12-09",
+      "total_requests": 9125
+    },
+    {
+      "request_date": "2025-12-10",
+      "total_requests": 9150
+    },
+    {
+      "request_date": "2025-12-11",
+      "total_requests": 9175
+    },
+    {
+      "request_date": "2025-12-12",
+      "total_requests": 9200
+    },
+    {
+      "request_date": "2025-12-13",
+      "total_requests": 9225
+    },
+    {
+      "request_date": "2025-12-14",
+      "total_requests": 9250
+    },
+    {
+      "request_date": "2025-12-15",
+      "total_requests": 9275
+    },
+    {
+      "request_date": "2025-12-16",
+      "total_requests": 9300
+    },
+    {
+      "request_date": "2025-12-17",
+      "total_requests": 9325
+    },
+    {
+      "request_date": "2025-12-18",
+      "total_requests": 9350
+    },
+    {
+      "request_date": "2025-12-19",
+      "total_requests": 9375
+    },
+    {
+      "request_date": "2025-12-20",
+      "total_requests": 9400
+    },
+    {
+      "request_date": "2025-12-21",
+      "total_requests": 9425
+    },
+    {
+      "request_date": "2025-12-22",
+      "total_requests": 9450
+    },
+    {
+      "request_date": "2025-12-23",
+      "total_requests": 9475
+    },
+    {
+      "request_date": "2025-12-24",
+      "total_requests": 9500
+    },
+    {
+      "request_date": "2025-12-25",
+      "total_requests": 9525
+    },
+    {
+      "request_date": "2025-12-26",
+      "total_requests": 9550
+    },
+    {
+      "request_date": "2025-12-27",
+      "total_requests": 9575
+    },
+    {
+      "request_date": "2025-12-28",
+      "total_requests": 9600
+    },
+    {
+      "request_date": "2025-12-29",
+      "total_requests": 9625
+    },
+    {
+      "request_date": "2025-12-30",
+      "total_requests": 9650
+    },
+    {
+      "request_date": "2025-12-31",
+      "total_requests": 9675
+    }
+  ]
+}

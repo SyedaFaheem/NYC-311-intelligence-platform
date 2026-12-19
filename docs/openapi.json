@@ -1,0 +1,3495 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NYC 311 Intelligence API",
+    "description": "Research API for the NYC 311 Intelligence Platform. Provides one-day-ahead demand forecasting, administrative closure-duration estimates and provisional demand anomaly detection. Models are not production-ready. Public deployment is disabled.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get application overview",
+        "operationId": "application_overview__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationOverview"
+                },
+                "example": {
+                  "project_name": "NYC 311 Intelligence Platform",
+                  "api_title": "NYC 311 Intelligence API",
+                  "api_version": "1.0.0",
+                  "api_prefix": "/api/v1",
+                  "status": "running",
+                  "environment": "development",
+                  "production_ready": false,
+                  "models_initialized": true,
+                  "public_deployment_enabled": false,
+                  "documentation_url": "/docs",
+                  "redoc_url": "/redoc",
+                  "openapi_url": "/openapi.json",
+                  "message": "API available. All planned application endpoints registered. Model availability depends on runtime state."
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns application identity, API version, documentation links and runtime information."
+      }
+    },
+    "/api/v1/forecast/predict": {
+      "post": {
+        "tags": [
+          "Demand Forecasting"
+        ],
+        "summary": "Predict next-day complaint demand",
+        "description": "Produces a one-day-ahead citywide demand estimate using at least 28 consecutive historical daily counts. History must be ordered and end immediately before the requested forecast date.",
+        "operationId": "forecast_predict_api_v1_forecast_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              },
+              "example": {
+                "forecast_date": "2026-01-01",
+                "historical_daily_counts": [
+                  {
+                    "request_date": "2025-12-04",
+                    "total_requests": 9000
+                  },
+                  {
+                    "request_date": "2025-12-05",
+                    "total_requests": 9025
+                  },
+                  {
+                    "request_date": "2025-12-06",
+                    "total_requests": 9050
+                  },
+                  {
+                    "request_date": "2025-12-07",
+                    "total_requests": 9075
+                  },
+                  {
+                    "request_date": "2025-12-08",
+                    "total_requests": 9100
+                  },
+                  {
+                    "request_date": "2025-12-09",
+                    "total_requests": 9125
+                  },
+                  {
+                    "request_date": "2025-12-10",
+                    "total_requests": 9150
+                  },
+                  {
+                    "request_date": "2025-12-11",
+                    "total_requests": 9175
+                  },
+                  {
+                    "request_date": "2025-12-12",
+                    "total_requests": 9200
+                  },
+                  {
+                    "request_date": "2025-12-13",
+                    "total_requests": 9225
+                  },
+                  {
+                    "request_date": "2025-12-14",
+                    "total_requests": 9250
+                  },
+                  {
+                    "request_date": "2025-12-15",
+                    "total_requests": 9275
+                  },
+                  {
+                    "request_date": "2025-12-16",
+                    "total_requests": 9300
+                  },
+                  {
+                    "request_date": "2025-12-17",
+                    "total_requests": 9325
+                  },
+                  {
+                    "request_date": "2025-12-18",
+                    "total_requests": 9350
+                  },
+                  {
+                    "request_date": "2025-12-19",
+                    "total_requests": 9375
+                  },
+                  {
+                    "request_date": "2025-12-20",
+                    "total_requests": 9400
+                  },
+                  {
+                    "request_date": "2025-12-21",
+                    "total_requests": 9425
+                  },
+                  {
+                    "request_date": "2025-12-22",
+                    "total_requests": 9450
+                  },
+                  {
+                    "request_date": "2025-12-23",
+                    "total_requests": 9475
+                  },
+                  {
+                    "request_date": "2025-12-24",
+                    "total_requests": 9500
+                  },
+                  {
+                    "request_date": "2025-12-25",
+                    "total_requests": 9525
+                  },
+                  {
+                    "request_date": "2025-12-26",
+                    "total_requests": 9550
+                  },
+                  {
+                    "request_date": "2025-12-27",
+                    "total_requests": 9575
+                  },
+                  {
+                    "request_date": "2025-12-28",
+                    "total_requests": 9600
+                  },
+                  {
+                    "request_date": "2025-12-29",
+                    "total_requests": 9625
+                  },
+                  {
+                    "request_date": "2025-12-30",
+                    "total_requests": 9650
+                  },
+                  {
+                    "request_date": "2025-12-31",
+                    "total_requests": 9675
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                },
+                "example": {
+                  "artifact_version": "1.0.0",
+                  "production_ready": false,
+                  "warning": "Experimental one-day-ahead demand forecast. Not a guaranteed future request count.",
+                  "forecast_date": "2026-01-01",
+                  "predicted_daily_requests": 9231.5947265625,
+                  "forecast_horizon": 1
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resolution/predict": {
+      "post": {
+        "tags": [
+          "Resolution Prediction"
+        ],
+        "summary": "Predict complaint closure duration",
+        "operationId": "resolution_predict_api_v1_resolution_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolutionRequest"
+              },
+              "example": {
+                "created_date": "2026-01-01T22:00:00",
+                "agency": "NYPD",
+                "complaint_type": "NOISE - RESIDENTIAL",
+                "descriptor": "BANGING/POUNDING",
+                "location_type": "RESIDENTIAL BUILDING/HOUSE",
+                "incident_zip": "10452",
+                "borough": "BRONX",
+                "city": "BRONX",
+                "open_data_channel_type": "ONLINE",
+                "latitude": 40.83453,
+                "longitude": -73.920826,
+                "estimator": "complaint_median"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolutionResponse"
+                },
+                "example": {
+                  "artifact_version": "1.0.0",
+                  "production_ready": false,
+                  "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+                  "predicted_resolution_hours": 1.1877777777777778,
+                  "predicted_resolution_days": 0.049490740740740745,
+                  "estimator": "complaint_median",
+                  "fallback_used": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        },
+        "description": "Estimates administrative closure duration in hours and days. The default estimator is complaint_median. XGBoost and other baseline estimators are available. Predictions are not guaranteed resolution deadlines."
+      }
+    },
+    "/api/v1/resolution/predict/batch": {
+      "post": {
+        "tags": [
+          "Resolution Prediction"
+        ],
+        "summary": "Predict closure duration for multiple complaints",
+        "operationId": "resolution_predict_batch_api_v1_resolution_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolutionBatchRequest"
+              },
+              "example": {
+                "records": [
+                  {
+                    "created_date": "2026-01-01T22:00:00",
+                    "agency": "NYPD",
+                    "complaint_type": "NOISE - RESIDENTIAL",
+                    "descriptor": "BANGING/POUNDING",
+                    "location_type": "RESIDENTIAL BUILDING/HOUSE",
+                    "incident_zip": "10452",
+                    "borough": "BRONX",
+                    "city": "BRONX",
+                    "open_data_channel_type": "ONLINE",
+                    "latitude": 40.83453,
+                    "longitude": -73.920826
+                  },
+                  {
+                    "created_date": "2026-01-01T23:00:00",
+                    "agency": "NYPD",
+                    "complaint_type": "NOISE - RESIDENTIAL",
+                    "descriptor": "BANGING/POUNDING",
+                    "location_type": "RESIDENTIAL BUILDING/HOUSE",
+                    "incident_zip": "10452",
+                    "borough": "BRONX",
+                    "city": "BRONX",
+                    "open_data_channel_type": "ONLINE",
+                    "latitude": 40.83453,
+                    "longitude": -73.920826
+                  }
+                ],
+                "estimator": "complaint_median"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolutionBatchResponse"
+                },
+                "example": {
+                  "predictions": [
+                    {
+                      "artifact_version": "1.0.0",
+                      "production_ready": false,
+                      "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+                      "predicted_resolution_hours": 1.1877777777777778,
+                      "predicted_resolution_days": 0.049490740740740745,
+                      "estimator": "complaint_median",
+                      "fallback_used": false
+                    },
+                    {
+                      "artifact_version": "1.0.0",
+                      "production_ready": false,
+                      "warning": "Experimental estimate of administrative closure duration. Not a guaranteed resolution deadline. Substantial underprediction of long-duration requests was observed during final evaluation.",
+                      "predicted_resolution_hours": 1.1877777777777778,
+                      "predicted_resolution_days": 0.049490740740740745,
+                      "estimator": "complaint_median",
+                      "fallback_used": false
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        },
+        "description": "Processes between 1 and 100 complaint records using a shared estimator. Predictions preserve input order. Invalid batches are rejected."
+      }
+    },
+    "/api/v1/anomaly/predict": {
+      "post": {
+        "tags": [
+          "Anomaly Detection"
+        ],
+        "summary": "Evaluate daily complaint demand anomaly",
+        "description": "Evaluates a daily complaint count using exactly 28 preceding consecutive daily observations. Anomaly labels and severity are provisional research outputs, not verified operational incidents.",
+        "operationId": "anomaly_predict_api_v1_anomaly_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyRequest"
+              },
+              "example": {
+                "request_date": "2026-01-01",
+                "total_requests": 12000,
+                "history": [
+                  {
+                    "request_date": "2025-12-04",
+                    "total_requests": 9000
+                  },
+                  {
+                    "request_date": "2025-12-05",
+                    "total_requests": 9025
+                  },
+                  {
+                    "request_date": "2025-12-06",
+                    "total_requests": 9050
+                  },
+                  {
+                    "request_date": "2025-12-07",
+                    "total_requests": 9075
+                  },
+                  {
+                    "request_date": "2025-12-08",
+                    "total_requests": 9100
+                  },
+                  {
+                    "request_date": "2025-12-09",
+                    "total_requests": 9125
+                  },
+                  {
+                    "request_date": "2025-12-10",
+                    "total_requests": 9150
+                  },
+                  {
+                    "request_date": "2025-12-11",
+                    "total_requests": 9175
+                  },
+                  {
+                    "request_date": "2025-12-12",
+                    "total_requests": 9200
+                  },
+                  {
+                    "request_date": "2025-12-13",
+                    "total_requests": 9225
+                  },
+                  {
+                    "request_date": "2025-12-14",
+                    "total_requests": 9250
+                  },
+                  {
+                    "request_date": "2025-12-15",
+                    "total_requests": 9275
+                  },
+                  {
+                    "request_date": "2025-12-16",
+                    "total_requests": 9300
+                  },
+                  {
+                    "request_date": "2025-12-17",
+                    "total_requests": 9325
+                  },
+                  {
+                    "request_date": "2025-12-18",
+                    "total_requests": 9350
+                  },
+                  {
+                    "request_date": "2025-12-19",
+                    "total_requests": 9375
+                  },
+                  {
+                    "request_date": "2025-12-20",
+                    "total_requests": 9400
+                  },
+                  {
+                    "request_date": "2025-12-21",
+                    "total_requests": 9425
+                  },
+                  {
+                    "request_date": "2025-12-22",
+                    "total_requests": 9450
+                  },
+                  {
+                    "request_date": "2025-12-23",
+                    "total_requests": 9475
+                  },
+                  {
+                    "request_date": "2025-12-24",
+                    "total_requests": 9500
+                  },
+                  {
+                    "request_date": "2025-12-25",
+                    "total_requests": 9525
+                  },
+                  {
+                    "request_date": "2025-12-26",
+                    "total_requests": 9550
+                  },
+                  {
+                    "request_date": "2025-12-27",
+                    "total_requests": 9575
+                  },
+                  {
+                    "request_date": "2025-12-28",
+                    "total_requests": 9600
+                  },
+                  {
+                    "request_date": "2025-12-29",
+                    "total_requests": 9625
+                  },
+                  {
+                    "request_date": "2025-12-30",
+                    "total_requests": 9650
+                  },
+                  {
+                    "request_date": "2025-12-31",
+                    "total_requests": 9675
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnomalyResponse"
+                },
+                "example": {
+                  "artifact_version": "1.0.0",
+                  "production_ready": false,
+                  "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+                  "request_date": "2026-01-01",
+                  "total_requests": 12000,
+                  "history_days": 28,
+                  "rolling_mean_7": 9600.0,
+                  "rolling_mean_14": 9512.5,
+                  "rolling_mean_28": 9337.5,
+                  "rolling_std_28": 205.6493779875511,
+                  "deviation_28": 2662.5,
+                  "direction": "above_reference",
+                  "benchmark_score": 23.785049325754432,
+                  "anomaly_score": 0.6557166310088227,
+                  "threshold": 0.5355093104846681,
+                  "threshold_margin": 0.12020732052415461,
+                  "is_anomaly": true,
+                  "severity": "high",
+                  "severity_rank": 3,
+                  "benchmark_detector": "rolling_deviation_14",
+                  "benchmark_threshold": 2.0,
+                  "benchmark_is_anomaly": true,
+                  "detector": "isolation_forest",
+                  "severity_provisional": true
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/anomaly/predict/batch": {
+      "post": {
+        "tags": [
+          "Anomaly Detection"
+        ],
+        "summary": "Evaluate multiple daily demand observations",
+        "description": "Evaluates between 1 and 100 daily observations. Each observation requires its own 28-day history. Predictions preserve input order.",
+        "operationId": "anomaly_predict_batch_api_v1_anomaly_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyBatchRequest"
+              },
+              "example": {
+                "records": [
+                  {
+                    "request_date": "2026-01-01",
+                    "total_requests": 12000,
+                    "history": [
+                      {
+                        "request_date": "2025-12-04",
+                        "total_requests": 9000
+                      },
+                      {
+                        "request_date": "2025-12-05",
+                        "total_requests": 9025
+                      },
+                      {
+                        "request_date": "2025-12-06",
+                        "total_requests": 9050
+                      },
+                      {
+                        "request_date": "2025-12-07",
+                        "total_requests": 9075
+                      },
+                      {
+                        "request_date": "2025-12-08",
+                        "total_requests": 9100
+                      },
+                      {
+                        "request_date": "2025-12-09",
+                        "total_requests": 9125
+                      },
+                      {
+                        "request_date": "2025-12-10",
+                        "total_requests": 9150
+                      },
+                      {
+                        "request_date": "2025-12-11",
+                        "total_requests": 9175
+                      },
+                      {
+                        "request_date": "2025-12-12",
+                        "total_requests": 9200
+                      },
+                      {
+                        "request_date": "2025-12-13",
+                        "total_requests": 9225
+                      },
+                      {
+                        "request_date": "2025-12-14",
+                        "total_requests": 9250
+                      },
+                      {
+                        "request_date": "2025-12-15",
+                        "total_requests": 9275
+                      },
+                      {
+                        "request_date": "2025-12-16",
+                        "total_requests": 9300
+                      },
+                      {
+                        "request_date": "2025-12-17",
+                        "total_requests": 9325
+                      },
+                      {
+                        "request_date": "2025-12-18",
+                        "total_requests": 9350
+                      },
+                      {
+                        "request_date": "2025-12-19",
+                        "total_requests": 9375
+                      },
+                      {
+                        "request_date": "2025-12-20",
+                        "total_requests": 9400
+                      },
+                      {
+                        "request_date": "2025-12-21",
+                        "total_requests": 9425
+                      },
+                      {
+                        "request_date": "2025-12-22",
+                        "total_requests": 9450
+                      },
+                      {
+                        "request_date": "2025-12-23",
+                        "total_requests": 9475
+                      },
+                      {
+                        "request_date": "2025-12-24",
+                        "total_requests": 9500
+                      },
+                      {
+                        "request_date": "2025-12-25",
+                        "total_requests": 9525
+                      },
+                      {
+                        "request_date": "2025-12-26",
+                        "total_requests": 9550
+                      },
+                      {
+                        "request_date": "2025-12-27",
+                        "total_requests": 9575
+                      },
+                      {
+                        "request_date": "2025-12-28",
+                        "total_requests": 9600
+                      },
+                      {
+                        "request_date": "2025-12-29",
+                        "total_requests": 9625
+                      },
+                      {
+                        "request_date": "2025-12-30",
+                        "total_requests": 9650
+                      },
+                      {
+                        "request_date": "2025-12-31",
+                        "total_requests": 9675
+                      }
+                    ]
+                  },
+                  {
+                    "request_date": "2026-01-01",
+                    "total_requests": 9500,
+                    "history": [
+                      {
+                        "request_date": "2025-12-04",
+                        "total_requests": 9000
+                      },
+                      {
+                        "request_date": "2025-12-05",
+                        "total_requests": 9025
+                      },
+                      {
+                        "request_date": "2025-12-06",
+                        "total_requests": 9050
+                      },
+                      {
+                        "request_date": "2025-12-07",
+                        "total_requests": 9075
+                      },
+                      {
+                        "request_date": "2025-12-08",
+                        "total_requests": 9100
+                      },
+                      {
+                        "request_date": "2025-12-09",
+                        "total_requests": 9125
+                      },
+                      {
+                        "request_date": "2025-12-10",
+                        "total_requests": 9150
+                      },
+                      {
+                        "request_date": "2025-12-11",
+                        "total_requests": 9175
+                      },
+                      {
+                        "request_date": "2025-12-12",
+                        "total_requests": 9200
+                      },
+                      {
+                        "request_date": "2025-12-13",
+                        "total_requests": 9225
+                      },
+                      {
+                        "request_date": "2025-12-14",
+                        "total_requests": 9250
+                      },
+                      {
+                        "request_date": "2025-12-15",
+                        "total_requests": 9275
+                      },
+                      {
+                        "request_date": "2025-12-16",
+                        "total_requests": 9300
+                      },
+                      {
+                        "request_date": "2025-12-17",
+                        "total_requests": 9325
+                      },
+                      {
+                        "request_date": "2025-12-18",
+                        "total_requests": 9350
+                      },
+                      {
+                        "request_date": "2025-12-19",
+                        "total_requests": 9375
+                      },
+                      {
+                        "request_date": "2025-12-20",
+                        "total_requests": 9400
+                      },
+                      {
+                        "request_date": "2025-12-21",
+                        "total_requests": 9425
+                      },
+                      {
+                        "request_date": "2025-12-22",
+                        "total_requests": 9450
+                      },
+                      {
+                        "request_date": "2025-12-23",
+                        "total_requests": 9475
+                      },
+                      {
+                        "request_date": "2025-12-24",
+                        "total_requests": 9500
+                      },
+                      {
+                        "request_date": "2025-12-25",
+                        "total_requests": 9525
+                      },
+                      {
+                        "request_date": "2025-12-26",
+                        "total_requests": 9550
+                      },
+                      {
+                        "request_date": "2025-12-27",
+                        "total_requests": 9575
+                      },
+                      {
+                        "request_date": "2025-12-28",
+                        "total_requests": 9600
+                      },
+                      {
+                        "request_date": "2025-12-29",
+                        "total_requests": 9625
+                      },
+                      {
+                        "request_date": "2025-12-30",
+                        "total_requests": 9650
+                      },
+                      {
+                        "request_date": "2025-12-31",
+                        "total_requests": 9675
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnomalyBatchResponse"
+                },
+                "example": {
+                  "predictions": [
+                    {
+                      "artifact_version": "1.0.0",
+                      "production_ready": false,
+                      "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+                      "request_date": "2026-01-01",
+                      "total_requests": 12000,
+                      "history_days": 28,
+                      "rolling_mean_7": 9600.0,
+                      "rolling_mean_14": 9512.5,
+                      "rolling_mean_28": 9337.5,
+                      "rolling_std_28": 205.6493779875511,
+                      "deviation_28": 2662.5,
+                      "direction": "above_reference",
+                      "benchmark_score": 23.785049325754432,
+                      "anomaly_score": 0.6557166310088227,
+                      "threshold": 0.5355093104846681,
+                      "threshold_margin": 0.12020732052415461,
+                      "is_anomaly": true,
+                      "severity": "high",
+                      "severity_rank": 3,
+                      "benchmark_detector": "rolling_deviation_14",
+                      "benchmark_threshold": 2.0,
+                      "benchmark_is_anomaly": true,
+                      "detector": "isolation_forest",
+                      "severity_provisional": true
+                    },
+                    {
+                      "artifact_version": "1.0.0",
+                      "production_ready": false,
+                      "warning": "Research model only. Held-out historical alert rate was 64.71%. Alerts and severity are not verified operational anomalies or measures of harm.",
+                      "request_date": "2026-01-01",
+                      "total_requests": 9500,
+                      "history_days": 28,
+                      "rolling_mean_7": 9600.0,
+                      "rolling_mean_14": 9512.5,
+                      "rolling_mean_28": 9337.5,
+                      "rolling_std_28": 205.6493779875511,
+                      "deviation_28": 162.5,
+                      "direction": "above_reference",
+                      "benchmark_score": 0.11952286093343936,
+                      "anomaly_score": 0.49350029520936556,
+                      "threshold": 0.5355093104846681,
+                      "threshold_margin": -0.04200901527530254,
+                      "is_anomaly": false,
+                      "severity": "normal",
+                      "severity_rank": 0,
+                      "benchmark_detector": "rolling_deviation_14",
+                      "benchmark_threshold": 2.0,
+                      "benchmark_is_anomaly": false,
+                      "detector": "isolation_forest",
+                      "severity_provisional": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Check application liveness",
+        "description": "Checks whether the application is alive. A successful liveness response does not imply that all models are available.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "alive",
+                  "alive": true,
+                  "api_version": "1.0.0",
+                  "lifecycle_status": "running",
+                  "production_ready": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Check model readiness",
+        "description": "Returns HTTP 200 when all three models are available and HTTP 503 otherwise. Runtime readiness does not establish scientific or production readiness.",
+        "operationId": "readiness_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                },
+                "example": {
+                  "status": "ready",
+                  "ready": true,
+                  "registry_status": "ready",
+                  "initialized": true,
+                  "available_models": 3,
+                  "total_models": 3,
+                  "models": [
+                    {
+                      "name": "forecasting",
+                      "status": "available",
+                      "available": true,
+                      "load_seconds": 0.03573945793323219,
+                      "load_attempts": 1,
+                      "error_code": null,
+                      "production_ready": false
+                    },
+                    {
+                      "name": "resolution",
+                      "status": "available",
+                      "available": true,
+                      "load_seconds": 0.08046791702508926,
+                      "load_attempts": 1,
+                      "error_code": null,
+                      "production_ready": false
+                    },
+                    {
+                      "name": "anomaly",
+                      "status": "available",
+                      "available": true,
+                      "load_seconds": 0.04408545792102814,
+                      "load_attempts": 1,
+                      "error_code": null,
+                      "production_ready": false
+                    }
+                  ],
+                  "production_ready": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or application readiness unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "List available model components",
+        "description": "Returns the public model inventory and runtime availability of each model.",
+        "operationId": "model_inventory_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInventoryResponse"
+                },
+                "example": {
+                  "total_models": 3,
+                  "available_models": 3,
+                  "models": [
+                    {
+                      "name": "forecasting",
+                      "display_name": "Daily Demand Forecasting",
+                      "artifact_version": "1.0.0",
+                      "model_type": "XGBoost regression",
+                      "available": true,
+                      "status": "available",
+                      "endpoints": [
+                        "/api/v1/forecast/predict"
+                      ],
+                      "production_ready": false
+                    },
+                    {
+                      "name": "resolution",
+                      "display_name": "Resolution Duration Prediction",
+                      "artifact_version": "1.0.0",
+                      "model_type": "Median baselines and XGBoost regression",
+                      "available": true,
+                      "status": "available",
+                      "endpoints": [
+                        "/api/v1/resolution/predict",
+                        "/api/v1/resolution/predict/batch"
+                      ],
+                      "production_ready": false
+                    },
+                    {
+                      "name": "anomaly",
+                      "display_name": "Daily Demand Anomaly Detection",
+                      "artifact_version": "1.0.0",
+                      "model_type": "Isolation Forest",
+                      "available": true,
+                      "status": "available",
+                      "endpoints": [
+                        "/api/v1/anomaly/predict",
+                        "/api/v1/anomaly/predict/batch"
+                      ],
+                      "production_ready": false
+                    }
+                  ],
+                  "production_ready": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/{model_name}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Get model metadata",
+        "description": "Returns public metadata, evaluation metrics, supported capabilities and model limitations. Supported names are forecasting, resolution and anomaly.",
+        "operationId": "model_metadata_api_v1_models__model_name__get",
+        "parameters": [
+          {
+            "name": "model_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetadataResponse"
+                },
+                "example": {
+                  "name": "forecasting",
+                  "display_name": "Daily Demand Forecasting",
+                  "artifact_version": "1.0.0",
+                  "model_type": "XGBoost regression",
+                  "available": true,
+                  "status": "available",
+                  "endpoints": [
+                    "/api/v1/forecast/predict"
+                  ],
+                  "production_ready": false,
+                  "purpose": "Forecast the next day's citywide NYC 311 service request count.",
+                  "training_data_period": "2025 NYC 311 historical data",
+                  "required_inputs": [
+                    "forecast_date",
+                    "historical_daily_counts"
+                  ],
+                  "supported_capabilities": [
+                    "One-day-ahead demand forecasting"
+                  ],
+                  "configuration": {
+                    "forecast_horizon_days": 1,
+                    "minimum_history_days": 28,
+                    "feature_count": 35
+                  },
+                  "evaluation_metrics": {
+                    "test_mae_requests": 1173.06,
+                    "test_rmse_requests": 1567.08,
+                    "test_mape_percent": 11.7
+                  },
+                  "limitations": [
+                    "One-day-ahead forecasting only.",
+                    "Historical evaluation uses observed prior-day counts.",
+                    "Not validated for recursive multi-day forecasting."
+                  ],
+                  "warning": "Experimental demand forecast. Not a guaranteed future request count.",
+                  "runtime": {
+                    "name": "forecasting",
+                    "status": "available",
+                    "available": true,
+                    "load_seconds": 0.03573945793323219,
+                    "load_attempts": 1,
+                    "error_code": null,
+                    "production_ready": false
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource not found.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "The requested resource was not found.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Request validation failed.",
+                    "details": [
+                      {
+                        "field": "body.forecast_date",
+                        "message": "Required field is missing."
+                      },
+                      {
+                        "field": "body.historical_daily_counts",
+                        "message": "Required field is missing."
+                      }
+                    ]
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the configured limit.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "Request body exceeds the permitted size.",
+                    "details": []
+                  },
+                  "request_id": "0123456789abcdef0123456789abcdef"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal application error.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated request correlation identifier.",
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnomalyBatchRequest": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/AnomalyRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Records"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "title": "AnomalyBatchRequest",
+        "description": "Independent completed-day anomaly observations."
+      },
+      "AnomalyBatchResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/AnomalyResponse"
+            },
+            "type": "array",
+            "title": "Predictions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "predictions"
+        ],
+        "title": "AnomalyBatchResponse",
+        "description": "Ordered anomaly detection results."
+      },
+      "AnomalyRequest": {
+        "properties": {
+          "request_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Request Date"
+          },
+          "total_requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Requests"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/DailyObservation"
+            },
+            "type": "array",
+            "maxItems": 28,
+            "minItems": 28,
+            "title": "History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_date",
+          "total_requests",
+          "history"
+        ],
+        "title": "AnomalyRequest",
+        "description": "Completed daily observation with preceding history."
+      },
+      "AnomalyResponse": {
+        "properties": {
+          "artifact_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Artifact Version"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Warning"
+          },
+          "request_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Request Date"
+          },
+          "total_requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Requests"
+          },
+          "history_days": {
+            "type": "integer",
+            "const": 28,
+            "title": "History Days"
+          },
+          "rolling_mean_7": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rolling Mean 7"
+          },
+          "rolling_mean_14": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rolling Mean 14"
+          },
+          "rolling_mean_28": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rolling Mean 28"
+          },
+          "rolling_std_28": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rolling Std 28"
+          },
+          "deviation_28": {
+            "type": "number",
+            "title": "Deviation 28"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "above_reference",
+              "below_reference",
+              "at_reference"
+            ],
+            "title": "Direction"
+          },
+          "benchmark_score": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Benchmark Score"
+          },
+          "anomaly_score": {
+            "type": "number",
+            "title": "Anomaly Score"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "threshold_margin": {
+            "type": "number",
+            "title": "Threshold Margin"
+          },
+          "is_anomaly": {
+            "type": "boolean",
+            "title": "Is Anomaly"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Severity"
+          },
+          "severity_rank": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "title": "Severity Rank"
+          },
+          "benchmark_detector": {
+            "type": "string",
+            "const": "rolling_deviation_14",
+            "title": "Benchmark Detector"
+          },
+          "benchmark_threshold": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Benchmark Threshold"
+          },
+          "benchmark_is_anomaly": {
+            "type": "boolean",
+            "title": "Benchmark Is Anomaly"
+          },
+          "detector": {
+            "type": "string",
+            "const": "isolation_forest",
+            "title": "Detector"
+          },
+          "severity_provisional": {
+            "type": "boolean",
+            "const": true,
+            "title": "Severity Provisional",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "artifact_version",
+          "warning",
+          "request_date",
+          "total_requests",
+          "history_days",
+          "rolling_mean_7",
+          "rolling_mean_14",
+          "rolling_mean_28",
+          "rolling_std_28",
+          "deviation_28",
+          "direction",
+          "benchmark_score",
+          "anomaly_score",
+          "threshold",
+          "threshold_margin",
+          "is_anomaly",
+          "severity",
+          "severity_rank",
+          "benchmark_detector",
+          "benchmark_threshold",
+          "benchmark_is_anomaly",
+          "detector"
+        ],
+        "title": "AnomalyResponse",
+        "description": "Frozen detector output and statistical benchmark."
+      },
+      "ApplicationOverview": {
+        "properties": {
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "api_title": {
+            "type": "string",
+            "title": "Api Title"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "api_prefix": {
+            "type": "string",
+            "title": "Api Prefix"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "title": "Production Ready"
+          },
+          "models_initialized": {
+            "type": "boolean",
+            "title": "Models Initialized"
+          },
+          "public_deployment_enabled": {
+            "type": "boolean",
+            "title": "Public Deployment Enabled"
+          },
+          "documentation_url": {
+            "type": "string",
+            "title": "Documentation Url"
+          },
+          "redoc_url": {
+            "type": "string",
+            "title": "Redoc Url"
+          },
+          "openapi_url": {
+            "type": "string",
+            "title": "Openapi Url"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_name",
+          "api_title",
+          "api_version",
+          "api_prefix",
+          "status",
+          "environment",
+          "production_ready",
+          "models_initialized",
+          "public_deployment_enabled",
+          "documentation_url",
+          "redoc_url",
+          "openapi_url",
+          "message"
+        ],
+        "title": "ApplicationOverview",
+        "description": "Public application overview response."
+      },
+      "DailyObservation": {
+        "properties": {
+          "request_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Request Date"
+          },
+          "total_requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Requests"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_date",
+          "total_requests"
+        ],
+        "title": "DailyObservation",
+        "description": "One completed daily complaint-count observation."
+      },
+      "ForecastRequest": {
+        "properties": {
+          "forecast_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Forecast Date"
+          },
+          "historical_daily_counts": {
+            "items": {
+              "$ref": "#/components/schemas/DailyObservation"
+            },
+            "type": "array",
+            "minItems": 28,
+            "title": "Historical Daily Counts",
+            "description": "Actual completed daily observations in chronological order. The inference engine validates the complete history requirement."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "forecast_date",
+          "historical_daily_counts"
+        ],
+        "title": "ForecastRequest",
+        "description": "Historical observations for one-day-ahead forecasting."
+      },
+      "ForecastResponse": {
+        "properties": {
+          "artifact_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Artifact Version"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Warning"
+          },
+          "forecast_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Forecast Date"
+          },
+          "predicted_daily_requests": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predicted Daily Requests"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "const": 1,
+            "title": "Forecast Horizon",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "artifact_version",
+          "warning",
+          "forecast_date",
+          "predicted_daily_requests"
+        ],
+        "title": "ForecastResponse",
+        "description": "One-day-ahead citywide complaint demand prediction."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "alive",
+            "title": "Status",
+            "default": "alive"
+          },
+          "alive": {
+            "type": "boolean",
+            "const": true,
+            "title": "Alive",
+            "default": true
+          },
+          "api_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Api Version"
+          },
+          "lifecycle_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Lifecycle Status"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "api_version",
+          "lifecycle_status"
+        ],
+        "title": "HealthResponse",
+        "description": "Application liveness, independent of model availability."
+      },
+      "ModelInventoryResponse": {
+        "properties": {
+          "total_models": {
+            "type": "integer",
+            "const": 3,
+            "title": "Total Models",
+            "default": 3
+          },
+          "available_models": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Available Models"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelSummary"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "available_models",
+          "models"
+        ],
+        "title": "ModelInventoryResponse",
+        "description": "Inventory of all supported model services."
+      },
+      "ModelMetadataResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "forecasting",
+              "resolution",
+              "anomaly"
+            ],
+            "title": "Name"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Display Name"
+          },
+          "artifact_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Artifact Version"
+          },
+          "model_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model Type"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Status"
+          },
+          "endpoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Endpoints"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Purpose"
+          },
+          "training_data_period": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Training Data Period"
+          },
+          "required_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Inputs"
+          },
+          "supported_capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Capabilities"
+          },
+          "configuration": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Configuration"
+          },
+          "evaluation_metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Evaluation Metrics"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Warning"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/ModelRuntimeStatus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "display_name",
+          "artifact_version",
+          "model_type",
+          "available",
+          "status",
+          "endpoints",
+          "purpose",
+          "training_data_period",
+          "required_inputs",
+          "supported_capabilities",
+          "configuration",
+          "evaluation_metrics",
+          "limitations",
+          "warning",
+          "runtime"
+        ],
+        "title": "ModelMetadataResponse",
+        "description": "Explicitly selected public model documentation."
+      },
+      "ModelRuntimeStatus": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "forecasting",
+              "resolution",
+              "anomaly"
+            ],
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Status"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "load_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Load Seconds"
+          },
+          "load_attempts": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Load Attempts"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "available",
+          "load_attempts"
+        ],
+        "title": "ModelRuntimeStatus",
+        "description": "Sanitized runtime state of one registered model."
+      },
+      "ModelSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "forecasting",
+              "resolution",
+              "anomaly"
+            ],
+            "title": "Name"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Display Name"
+          },
+          "artifact_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Artifact Version"
+          },
+          "model_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model Type"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Status"
+          },
+          "endpoints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Endpoints"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "display_name",
+          "artifact_version",
+          "model_type",
+          "available",
+          "status",
+          "endpoints"
+        ],
+        "title": "ModelSummary",
+        "description": "Public identity and runtime availability of a model."
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "registry_status": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Registry Status"
+          },
+          "initialized": {
+            "type": "boolean",
+            "title": "Initialized"
+          },
+          "available_models": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Available Models"
+          },
+          "total_models": {
+            "type": "integer",
+            "const": 3,
+            "title": "Total Models",
+            "default": 3
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRuntimeStatus"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "ready",
+          "registry_status",
+          "initialized",
+          "available_models",
+          "models"
+        ],
+        "title": "ReadinessResponse",
+        "description": "Operational readiness of registered model services."
+      },
+      "ResolutionBatchRequest": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/ResolutionRecord"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Records"
+          },
+          "estimator": {
+            "type": "string",
+            "enum": [
+              "complaint_median",
+              "agency_median",
+              "global_median",
+              "global_mean",
+              "xgboost"
+            ],
+            "title": "Estimator",
+            "default": "complaint_median"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "title": "ResolutionBatchRequest",
+        "description": "Ordered collection of closure-time prediction records."
+      },
+      "ResolutionBatchResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/ResolutionResponse"
+            },
+            "type": "array",
+            "title": "Predictions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "predictions"
+        ],
+        "title": "ResolutionBatchResponse",
+        "description": "Ordered closure-time prediction results."
+      },
+      "ResolutionRecord": {
+        "properties": {
+          "created_date": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created Date"
+          },
+          "agency": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Agency"
+          },
+          "complaint_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Complaint Type"
+          },
+          "descriptor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descriptor"
+          },
+          "location_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Type"
+          },
+          "incident_zip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incident Zip"
+          },
+          "borough": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borough"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "open_data_channel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Data Channel Type"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "created_date",
+          "agency",
+          "complaint_type"
+        ],
+        "title": "ResolutionRecord",
+        "description": "Raw complaint attributes available at request creation."
+      },
+      "ResolutionRequest": {
+        "properties": {
+          "created_date": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Created Date"
+          },
+          "agency": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Agency"
+          },
+          "complaint_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Complaint Type"
+          },
+          "descriptor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descriptor"
+          },
+          "location_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Type"
+          },
+          "incident_zip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incident Zip"
+          },
+          "borough": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borough"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "open_data_channel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Data Channel Type"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "estimator": {
+            "type": "string",
+            "enum": [
+              "complaint_median",
+              "agency_median",
+              "global_median",
+              "global_mean",
+              "xgboost"
+            ],
+            "title": "Estimator",
+            "default": "complaint_median"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "created_date",
+          "agency",
+          "complaint_type"
+        ],
+        "title": "ResolutionRequest",
+        "description": "Single closure-time prediction request."
+      },
+      "ResolutionResponse": {
+        "properties": {
+          "artifact_version": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Artifact Version"
+          },
+          "production_ready": {
+            "type": "boolean",
+            "const": false,
+            "title": "Production Ready",
+            "default": false
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Warning"
+          },
+          "predicted_resolution_hours": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predicted Resolution Hours"
+          },
+          "predicted_resolution_days": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predicted Resolution Days"
+          },
+          "estimator": {
+            "type": "string",
+            "enum": [
+              "complaint_median",
+              "agency_median",
+              "global_median",
+              "global_mean",
+              "xgboost"
+            ],
+            "title": "Estimator"
+          },
+          "fallback_used": {
+            "type": "boolean",
+            "title": "Fallback Used"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "artifact_version",
+          "warning",
+          "predicted_resolution_hours",
+          "predicted_resolution_days",
+          "estimator",
+          "fallback_used"
+        ],
+        "title": "ResolutionResponse",
+        "description": "Estimated administrative closure duration."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "description": "Sanitized information about an invalid field.",
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorInformation": {
+        "additionalProperties": false,
+        "description": "Standard API error information.",
+        "properties": {
+          "code": {
+            "enum": [
+              "BAD_REQUEST",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "PAYLOAD_TOO_LARGE",
+              "VALIDATION_ERROR",
+              "INTERNAL_SERVER_ERROR",
+              "MODEL_UNAVAILABLE",
+              "HTTP_ERROR"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "title": "Details",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorInformation",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "description": "Standard error response envelope.",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorInformation"
+          },
+          "request_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "System",
+      "description": "Application health and runtime readiness."
+    },
+    {
+      "name": "Models",
+      "description": "Public model metadata and limitations."
+    },
+    {
+      "name": "Demand Forecasting",
+      "description": "Experimental one-day-ahead demand forecasts."
+    },
+    {
+      "name": "Resolution Prediction",
+      "description": "Experimental administrative closure estimates."
+    },
+    {
+      "name": "Anomaly Detection",
+      "description": "Provisional daily demand anomaly evaluation."
+    }
+  ]
+}
